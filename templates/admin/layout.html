@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='layui/css/layui.css') }}" />
+  <style>
+    .layui-header{background:#2f4056;color:#fff}
+    .layui-logo{color:#fff;padding:0 16px}
+    .layui-side{background:#20222A}
+    .layui-body{padding:16px}
+    .userbox{position:absolute;right:16px;top:0;height:60px;display:flex;align-items:center}
+    .userbox .name{color:#fff;margin-right:10px}
+  </style>
+</head>
+<body class="layui-layout-body">
+  <div class="layui-layout layui-layout-admin">
+    <div class="layui-header">
+      <div class="layui-logo">{{ app_name }}</div>
+      <div class="userbox">
+        <span class="name">{{ session.get('username', 'admin') }}</span>
+        <a class="layui-btn layui-btn-danger" href="{{ url_for('auth.logout') }}">退出</a>
+      </div>
+    </div>
+    <div class="layui-side">
+      <div class="layui-side-scroll">
+        <ul class="layui-nav layui-nav-tree" lay-filter="admin-nav">
+          <li class="layui-nav-item"><a href="{{ url_for('admin.dashboard') }}">首页</a></li>
+          <li class="layui-nav-item layui-nav-itemed">
+            <a href="javascript:;">后台管理</a>
+            <dl class="layui-nav-child">
+              <dd><a href="{{ url_for('admin.users') }}">用户管理</a></dd>
+              <dd><a href="{{ url_for('admin.roles') }}">角色管理</a></dd>
+              <dd><a href="{{ url_for('admin.settings') }}">系统设置</a></dd>
+            </dl>
+          </li>
+          <li class="layui-nav-item"><a href="{{ url_for('admin.reports') }}">数据报表</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="layui-body">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='layui/layui.js') }}"></script>
+</body>
+</html>

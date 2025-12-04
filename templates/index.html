@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}首页{% endblock %}
+{% block content %}
+<div class="layui-card">
+  <div class="layui-card-header">示例：Notes</div>
+  <div class="layui-card-body">
+    <button class="layui-btn" id="add-demo">插入示例数据</button>
+    <table class="layui-table">
+      <thead>
+        <tr><th>ID</th><th>标题</th><th>创建时间</th></tr>
+      </thead>
+      <tbody>
+        {% for n in notes %}
+        <tr>
+          <td>{{ n.id }}</td>
+          <td>{{ n.title }}</td>
+          <td>{{ n.created_at }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">暂无数据</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+document.getElementById('add-demo').addEventListener('click', async function(){
+  const res = await fetch('/api/notes/demo', { method: 'POST' });
+  if(res.ok){ location.reload(); }
+});
+</script>
+{% endblock %}
+

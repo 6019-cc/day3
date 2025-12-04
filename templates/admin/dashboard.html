@@ -1,0 +1,37 @@
+{% extends 'admin/layout.html' %}
+{% block content %}
+<fieldset class="layui-elem-field">
+  <legend>后台管理的欢迎语</legend>
+  <div class="layui-field-box">欢迎进入后台管理系统</div>
+</fieldset>
+
+<div class="layui-row layui-col-space15" style="margin-top:10px;">
+  <div class="layui-col-md4">
+    <div class="layui-card">
+      <div class="layui-card-header"><i class="layui-icon layui-icon-username"></i> 用户管理</div>
+      <div class="layui-card-body">管理系统用户及权限</div>
+      <div class="layui-card-body">
+        <a class="layui-btn" href="{{ url_for('admin.users') }}">进入管理</a>
+      </div>
+    </div>
+  </div>
+  <div class="layui-col-md4">
+    <div class="layui-card">
+      <div class="layui-card-header"><i class="layui-icon layui-icon-set"></i> 系统设置</div>
+      <div class="layui-card-body">配置应用名称和LOGO</div>
+      <div class="layui-card-body">
+        <a class="layui-btn layui-btn-warm" href="{{ url_for('admin.settings') }}">进入设置</a>
+      </div>
+    </div>
+  </div>
+  <div class="layui-col-md4">
+    <div class="layui-card">
+      <div class="layui-card-header"><i class="layui-icon layui-icon-chart"></i> 数据报表</div>
+      <div class="layui-card-body">查看舆情数据的可视化报表</div>
+      <div class="layui-card-body">
+        <a class="layui-btn layui-btn-normal" href="{{ url_for('admin.reports') }}">前往报表</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

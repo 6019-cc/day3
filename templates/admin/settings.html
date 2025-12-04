@@ -1,0 +1,26 @@
+{% extends 'admin/layout.html' %}
+{% block content %}
+<div class="layui-card">
+  <div class="layui-card-header">系统设置</div>
+  <div class="layui-card-body">
+    <form class="layui-form" method="post">
+      <div class="layui-form-item">
+        <label class="layui-form-label">应用名称</label>
+        <div class="layui-input-block">
+          <input type="text" name="app_name" value="{{ data.get('app_name','') }}" class="layui-input" />
+        </div>
+      </div>
+      <div class="layui-form-item">
+        <label class="layui-form-label">LOGO路径</label>
+        <div class="layui-input-block">
+          <input type="text" name="logo" value="{{ data.get('logo','') }}" class="layui-input" />
+        </div>
+      </div>
+      <div class="layui-form-item">
+        <button class="layui-btn" lay-submit>保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

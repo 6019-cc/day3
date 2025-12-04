@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用户登录 - {{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='layui/css/layui.css') }}" />
+  <style>
+    body{background:#0b1e3a url('{{ url_for('static', filename='bg-grid.png') }}') repeat;min-height:100vh;display:flex;align-items:center;justify-content:center;color:#fff}
+    .login-card{width:360px;background:#1e2a3f;border-radius:12px;box-shadow:0 0 20px rgba(0,153,255,.3);padding:24px}
+    .title{font-size:18px;margin-bottom:16px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="title">用户登录<br/><small>{{ app_name }}</small></div>
+    {% if error %}<div class="layui-bg-red" style="padding:8px;border-radius:6px;margin-bottom:10px;">{{ error }}</div>{% endif %}
+    <form class="layui-form" method="post">
+      <div class="layui-form-item">
+        <div class="layui-input-wrap">
+          <div class="layui-input-prefix"><i class="layui-icon layui-icon-username"></i></div>
+          <input type="text" name="username" required lay-verify="required" placeholder="请输入用户名" autocomplete="username" class="layui-input">
+        </div>
+      </div>
+      <div class="layui-form-item">
+        <div class="layui-input-wrap">
+          <div class="layui-input-prefix"><i class="layui-icon layui-icon-password"></i></div>
+          <input type="password" name="password" required lay-verify="required" placeholder="请输入密码" autocomplete="current-password" class="layui-input">
+        </div>
+      </div>
+      <div class="layui-form-item">
+        <button class="layui-btn layui-btn-fluid" lay-submit>登录</button>
+      </div>
+      <div class="layui-form-item" style="text-align:center;opacity:.8">默认管理员：admin / admin123</div>
+    </form>
+  </div>
+  <script src="{{ url_for('static', filename='layui/layui.js') }}"></script>
+</body>
+</html>
+

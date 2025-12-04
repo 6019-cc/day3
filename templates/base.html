@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}示例框架{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='layui/css/layui.css') }}" />
+    <style>
+      body { padding: 24px; }
+    </style>
+  </head>
+  <body>
+    {% block content %}{% endblock %}
+    <script src="{{ url_for('static', filename='layui/layui.js') }}"></script>
+    <script>
+      layui.use(function(){
+        var layer = layui.layer;
+        layer.msg('框架已启动');
+      });
+    </script>
+  </body>
+  </html>
+
